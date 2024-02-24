@@ -2,6 +2,16 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+	<WarningsNotAsErrors>612,618,619</WarningsNotAsErrors>
+	<LangVersion>13.0</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;619;618;612</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;619;618;612</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -46,6 +56,7 @@
     <PackageReference Include="Spectre.Console.Ansi" />
     <PackageReference Include="System.IO.Abstractions" />
     <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="RemoteNET" Version="1.0.3.2" />
   </ItemGroup>
 
   <!--
@@ -81,6 +92,15 @@
   <ItemGroup>
     <EmbeddedResource Include="RuntimeHelper.cs" />
   </ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="RuntimeHelper.cs" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\RemoteNET\src\RemoteNET\RemoteNET.csproj" />
+	</ItemGroup>
 
   <ItemGroup>
     <None Update="runtime.json">

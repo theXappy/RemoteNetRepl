@@ -144,7 +144,7 @@ public sealed partial class RoslynServices
             this.codeTransformer = new CodeTransformer(parseOptions, compilationOptions, referenceService, scriptRunner);
             this.prettyPrinter = new PrettyPrinter(console.Profile, highlighter, config);
             this.symbolExplorer = new SymbolExplorer(referenceService, scriptRunner);
-            this.autocompleteService = new AutoCompleteService(highlighter, cache, config);
+            this.autocompleteService = new AutoCompleteService(highlighter, cache, config, this);
             logger.Log("Background initialization complete");
         });
 

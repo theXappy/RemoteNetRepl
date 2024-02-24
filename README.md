@@ -1,6 +1,8 @@
-# C# REPL <a href="https://www.nuget.org/packages/CSharpRepl" align="right"><img alt="NuGet Version" src="https://img.shields.io/nuget/v/CSharpRepl?color=004880&style=for-the-badge" align="right" /></a>
+# RemoteNET REPL
 
-A cross-platform command line <a href="https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop" target="_blank"><abbr title="Read Eval Print Loop">REPL</abbr></a> for the rapid experimentation and exploration of C#. It supports intellisense, installing NuGet packages, and referencing local .NET projects and assemblies.
+A command line C# <a href="https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop" target="_blank"><abbr title="Read Eval Print Loop">REPL</abbr></a> for the rapid experimentation and exploration for the <a href="https://github.com/theXappy/RemoteNET">RemoteNET library</a>.  
+It's based on <a href="https://github.com/waf/CSharpRepl">waf/CSharpRepl</a> which gives it many great features like:  
+Support for intellisense, installing NuGet packages, referencing local .NET projects and assemblies and more.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/waf/CSharpRepl/main/.github/readme_assets/csharprepl.gif" alt="C# REPL Animated GIF" style="max-width:80%;">
@@ -39,60 +41,36 @@ The default theme uses the same colors as Visual Studio dark mode, and custom th
 
 ## Usage
 
-Type some C# into the prompt and press <kbd>Enter</kbd> to run it. The result, if any, will be printed:
+1. Clone this repo
+2. Open `RemoteNetRepl.sln` in Visual Studio 2022
+3. Compile & Run
+
+### Evaluating Code
+If you aren't familiar with REPLs, please read <a href="https://github.com/waf/CSharpRepl#evaluating-code">CSharpRepl's "Evaluating Code" section</a>.  
+
+When launching this project you get a C# REPL with the RemoteNET library already referenced.    
+Here's an example of how to use **RemoteNetRepl** to:  
+1. Connect to a .NET app
+2. Get some of its objects
+3. Read some of their properties (`ConnetionString`s of every `SqlConnection` object):
 
 ```csharp
-> Console.WriteLine("Hello World")
-Hello World
+> var app = RemoteNET.RemoteApp.Connect(Process.GetProcessesByName("Target_App_Name").Single());
 
-> DateTime.Now.AddDays(8)
-[6/7/2021 5:13:00 PM]
+> var sqlConCandidates = app.QueryInstances("*SqlConnection");
+
+> foreach (CandidateObject candidate in sqlConCandidates)
+  {
+    RemoteObject remoteSqlConnection = remoteApp.GetRemoteObject(candidate);
+    dynamic dynamicSqlConnection = remoteSqlConnection.Dynamify();
+    Console.WriteLine("ConnectionString: " + dynamicSqlConnection.ConnectionString);
+  }
+
+ConnectionString: SERVER=localhost;DATABASE=tree;UID=root;PASSWORD=you_found_me;Min Pool Size = 0;Max Pool Size=200
 ```
 
-To evaluate multiple lines of code, use <kbd>Shift+Enter</kbd> to insert a newline:
-
-```csharp
-> var x = 5;
-  var y = 8;
-  x * y
-40
-```
-
-Additionally, if the statement is not a "complete statement" a newline will automatically be inserted when <kbd>Enter</kbd> is pressed. For example, in the below code, the first line is not a syntactically complete statement, so when we press enter we'll go down to a new line:
-
-```csharp
-> if (x == 5)
-  | // caret position, after we press Enter on Line 1
-```
-
-Finally, pressing <kbd>Ctrl+Enter</kbd> will show a "detailed view" of the result. For example, for the `DateTime.Now` expression below, on the first line we pressed <kbd>Enter</kbd>, and on the second line we pressed <kbd>Ctrl+Enter</kbd> to view more detailed output:
-
-```csharp
-> DateTime.Now // Pressing Enter shows a reasonable representation
-[5/30/2021 5:13:00 PM]
-
-> DateTime.Now // Pressing Ctrl+Enter shows a detailed representation
-[5/30/2021 5:13:00 PM] {
-  Date: [5/30/2021 12:00:00 AM],
-  Day: 30,
-  DayOfWeek: Sunday,
-  DayOfYear: 150,
-  Hour: 17,
-  InternalKind: 9223372036854775808,
-  InternalTicks: 637579915804530992,
-  Kind: Local,
-  Millisecond: 453,
-  Minute: 13,
-  Month: 5,
-  Second: 0,
-  Ticks: 637579915804530992,
-  TimeOfDay: [17:13:00.4530992],
-  Year: 2021,
-  _dateData: 9860951952659306800
-}
-```
-
-**A note on semicolons**: C# expressions do not require semicolons, but [statements](https://stackoverflow.com/questions/19132/expression-versus-statement) do. If a statement is missing a required semicolon, a newline will be added instead of trying to run the syntatically incomplete statement; simply type the semicolon to complete the statement.
+You can also read their private fields, invoke their functions and subscribe to their events.  
+Details on how to do those are available in the RemoteNET's README.
 
 ```csharp
 > var now = DateTime.Now; // assignment statement, semicolon required

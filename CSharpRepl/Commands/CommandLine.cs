@@ -155,6 +155,14 @@ internal static class CommandLine
         AllowMultipleArgumentsPerToken = true,
     };
 
+    private static readonly Option<string?> StatementsFile = new(
+        aliases: new[] { "--statementsFile" },
+        description: "Path to a file containing statements to run before giving use reins to the user"
+    )
+    {
+        AllowMultipleArgumentsPerToken = true,
+    };
+
     private static readonly Option<string[]?> SubmitPromptDetailedKeyBindings = new("--submitPromptDetailedKeys")
     {
         Description = "Key binding to submit the prompt with detailed output. Can be specified multiple times.",
@@ -249,6 +257,7 @@ internal static class CommandLine
             AIProvider, AIApiKey, AIEndpoint, AIModel, AIPrompt, AIHistoryCount,
             TriggerCompletionListKeyBindings, NewLineKeyBindings, SubmitPromptKeyBindings, SubmitPromptDetailedKeyBindings,
             Configure, Culture,
+            StatementsFile
         })
         {
             // Recursive so they also bind under the `connect <pid>` subcommand (e.g. `connect 1234 --theme ...`),
@@ -368,7 +377,8 @@ internal static class CommandLine
                 prompt: commandLine.GetValue(AIPrompt),
                 historyCount: commandLine.GetValue(AIHistoryCount)
             ),
-            cultureName: commandLine.GetValue(Culture)
+            cultureName: commandLine.GetValue(Culture),
+            cmdLineArgStatementsFile: commandLine.GetValueForOption(StatementsFile)
         );
 
         return config;

@@ -1,4 +1,4 @@
-﻿// This Source Code Form is subject to the terms of the Mozilla Public
+// This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using System.Web;
 using CSharpRepl.Services.Roslyn.References;
 using CSharpRepl.Services.Theming;
 using Microsoft.CodeAnalysis.Completion;
@@ -63,6 +64,7 @@ public sealed class Configuration
     ];
 
     public HashSet<string> References { get; }
+    public string CmdLineArgStatementsFile { get; }
     public HashSet<string> Usings { get; }
     public string Framework { get; }
     public bool Trace { get; }
@@ -98,8 +100,7 @@ public sealed class Configuration
     public KeyBindings KeyBindings { get; }
     public KeyPressPatterns SubmitPromptDetailedKeys { get; }
 
-    public Configuration(
-        string[]? references = null,
+    public Configuration(string[]? references = null,
         string[]? usings = null,
         string? framework = null,
         bool trace = false,
@@ -125,6 +126,7 @@ public sealed class Configuration
         References = references?.ToHashSet() ?? [];
         Usings = usings?.ToHashSet() ?? [];
         Framework = framework ?? FrameworkDefault;
+        CmdLineArgStatementsFile = cmdLineArgStatementsFile ?? string.Empty;
         Trace = trace;
         UseTerminalPaletteTheme = useTerminalPaletteTheme;
 
