@@ -121,7 +121,8 @@ public sealed class Configuration
         string[]? submitPromptKeyPatterns = null,
         string[]? submitPromptDetailedKeyPatterns = null,
         AICompletionConfiguration? aiCompletionConfiguration = null,
-        string? cultureName = null)
+        string? cultureName = null,
+        string? cmdLineArgStatementsFile = null)
     {
         References = references?.ToHashSet() ?? [];
         Usings = usings?.ToHashSet() ?? [];

@@ -56,7 +56,6 @@
     <PackageReference Include="Spectre.Console.Ansi" />
     <PackageReference Include="System.IO.Abstractions" />
     <PackageReference Include="System.Configuration.ConfigurationManager" />
-    <PackageReference Include="RemoteNET" Version="1.0.3.2" />
   </ItemGroup>
 
   <!--
@@ -92,10 +91,6 @@
   <ItemGroup>
     <EmbeddedResource Include="RuntimeHelper.cs" />
   </ItemGroup>
-
-	<ItemGroup>
-	  <EmbeddedResource Include="RuntimeHelper.cs" />
-	</ItemGroup>
 
 
 	<ItemGroup>

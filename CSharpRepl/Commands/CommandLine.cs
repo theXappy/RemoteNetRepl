@@ -155,11 +155,9 @@ internal static class CommandLine
         AllowMultipleArgumentsPerToken = true,
     };
 
-    private static readonly Option<string?> StatementsFile = new(
-        aliases: new[] { "--statementsFile" },
-        description: "Path to a file containing statements to run before giving use reins to the user"
-    )
-    {
+    private static readonly Option<string?> StatementsFile = new("--statementsFile")
+    { 
+        Description = "Path to a file containing statements to run before giving reins to the user",
         AllowMultipleArgumentsPerToken = true,
     };
 
@@ -378,7 +376,7 @@ internal static class CommandLine
                 historyCount: commandLine.GetValue(AIHistoryCount)
             ),
             cultureName: commandLine.GetValue(Culture),
-            cmdLineArgStatementsFile: commandLine.GetValueForOption(StatementsFile)
+            cmdLineArgStatementsFile: commandLine.GetValue(StatementsFile)
         );
 
         return config;

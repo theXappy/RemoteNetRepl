@@ -333,6 +333,7 @@ Run [green]--help[/] at the command line to view these options.
     }
 
     public static string Help => Keywords.Help;
+    public static string HelpRemote => Keywords.HelpRemote;
     public static string Exit => Keywords.Exit;
     public static string Clear => Keywords.Clear;
 
