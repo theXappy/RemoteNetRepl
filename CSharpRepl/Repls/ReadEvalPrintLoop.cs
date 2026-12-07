@@ -27,6 +27,14 @@ namespace CSharpRepl.Repls;
 /// </summary>
 internal sealed class ReadEvalPrintLoop
 {
+    /// <summary>`using` statements applied before any user code, both interactively and in --eval/--eval-file mode.</summary>
+    internal static readonly string[] RemoteNetUsings =
+    [
+        "using RemoteNET;",
+        "using RemoteNET.Access;",
+        "using Process = System.Diagnostics.Process;",
+    ];
+
     private readonly IConsoleService console;
     private readonly RoslynServices roslyn;
     private readonly IPrompt prompt;
@@ -48,14 +56,8 @@ internal sealed class ReadEvalPrintLoop
 
         await Preload(roslyn, console, config).ConfigureAwait(false);
 
-        string[] remoteNetUsings =
-        [
-            "using RemoteNET;",
-            "using RemoteNET.Access;",
-            "using Process = System.Diagnostics.Process;",
-        ];
         Console.WriteLine("Applying predifined `using` statements...");
-        foreach (string usingStatement in remoteNetUsings)
+        foreach (string usingStatement in RemoteNetUsings)
         {
             Console.WriteLine(usingStatement);
             roslyn.EvaluateAsync(usingStatement).Wait();
