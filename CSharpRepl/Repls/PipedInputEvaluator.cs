@@ -89,6 +89,14 @@ internal sealed class PipedInputEvaluator
             if (result is not EvaluationResult.Success) return await ProcessResultAsync(result).ConfigureAwait(false);
         }
 
+        // Same RemoteNET `using`s as the interactive prompt, applied after the references above are loaded,
+        // so scripts written against the REPL docs work unchanged in --eval/--eval-file/piped mode.
+        foreach (string usingStatement in ReadEvalPrintLoop.RemoteNetUsings)
+        {
+            var result = await roslyn.EvaluateAsync(usingStatement).ConfigureAwait(false);
+            if (result is not EvaluationResult.Success) return await ProcessResultAsync(result).ConfigureAwait(false);
+        }
+
         if (configuration.LoadScript is not null)
         {
             var result = await roslyn.EvaluateAsync(configuration.LoadScript, configuration.LoadScriptArgs).ConfigureAwait(false);
